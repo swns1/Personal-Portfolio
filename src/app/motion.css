@@ -1,0 +1,87 @@
+.node-link {display:grid;justify-items:center;gap:.25rem}
+.node-link > span:nth-child(2){background:var(--network);padding:0 .25rem}
+.node-link:is(:hover,:focus-visible) .node-icon {box-shadow:0 0 0 4px var(--network),0 0 0 5px var(--field)}
+.node-link:is(:hover,:focus-visible){color:var(--field)}
+.signal {offset-path:path("M108 150 269 70 364 202Z");offset-distance:0}
+.achievement {font:600 clamp(1.25rem,2vw,1.8rem)/1.25 var(--face-display);letter-spacing:-.04em}
+.showcase p.achievement {color:var(--ink)}
+.showcase .study-action,.lab button,.palette button,.palette-trigger,.chapters a {
+ display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.45rem .8rem;min-height:40px;
+ border:1px solid var(--control);border-radius:.45rem;background:var(--surface);color:var(--ink);font-size:.9rem;cursor:pointer;
+}
+.showcase .study-action {background:var(--ink);color:var(--canvas);text-decoration:none;font-weight:600;padding:.65rem 1rem}
+.chapters,.switches {display:flex;flex-wrap:wrap;gap:.5rem}
+.chapters {padding-block:1rem;border-bottom:1px solid var(--line)}
+.lab {padding:clamp(.85rem,2vw,1.5rem);border-radius:var(--radius-panel);border:1px solid var(--line);background:var(--surface);margin:1rem 0}
+.lab-label {font:500 .85rem var(--font-mono);margin-bottom:.85rem;color:var(--muted)}
+.lab button[aria-pressed=true] {background:var(--ink);color:var(--canvas)}
+.lab button:disabled {opacity:.55;cursor:default}
+.lab .switches {margin:.8rem 0}
+.lab .readout {font:600 1.2rem var(--face-display);color:var(--ink);min-height:2.5em}
+.lab summary {cursor:pointer;text-decoration:underline}.lab details {margin-top:1rem}.lab ol {list-style:decimal;padding-left:1.5rem}
+.lab figcaption {padding:.65rem 0 0;margin-top:.75rem}
+.lab .command-figure figcaption {padding:.5rem 1rem;margin:0}
+.measure {display:grid;grid-template-columns:1fr auto;gap:.3rem;margin:.8rem 0}
+.measure i {grid-column:span 2;height:.45rem;background:var(--analytics);border-radius:.2rem}
+.measure:nth-child(2) i {background:var(--ai)}
+.topology {text-align:center;background:var(--slis-surface)}
+.topology .switches {justify-content:center}
+.bus,.flow-track {margin:.6rem auto;border-left:2px solid var(--engineering);width:fit-content;min-height:1rem}
+.flow-track span {display:block;font:.78rem var(--font-mono);padding:.45rem;color:var(--muted)}
+.topology figcaption {background:transparent}
+.cohort-map {width:100%;max-height:200px}.cohort-map text {fill:var(--ink);font:12px var(--font-mono)}
+.palette-trigger kbd {font:.7rem var(--font-mono)}
+.palette {position:fixed;inset:0;margin:auto;width:min(30rem,calc(100% - 2rem));max-height:85dvh;overflow:auto;background:var(--surface);color:var(--ink);padding:1.2rem;border:1px solid var(--control);border-radius:.9rem}
+.palette::backdrop {background:rgb(0 0 0/.6)}
+.palette-head {display:flex;align-items:center;justify-content:space-between;font:600 1.4rem var(--face-display)}
+.palette input {display:block;width:100%;margin:1rem 0;padding:.65rem;border:1px solid var(--control);border-radius:.4rem}
+.results {display:grid;max-height:42dvh;overflow:auto;padding:5px}
+.results a {padding:.5rem;border-bottom:1px solid var(--line)}
+.results a:is(:hover,:focus-visible){background:var(--network)}
+@keyframes settle {from {transform:translateY(8px)} to {transform:translateY(0)}}
+@keyframes signal-travel {to {offset-distance:100%}}
+@keyframes wave-beat {50% {scale:1 .55}}
+@keyframes trace-flow {from {clip-path:inset(0 0 90%)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=reduce]) [data-revealed] {animation:settle .42s both}
+ html:not([data-motion=reduce]) .skill-grid article:nth-child(2){animation-delay:60ms}
+ html:not([data-motion=reduce]) .skill-grid article:nth-child(3){animation-delay:120ms}
+ html:not([data-motion=reduce]) .chapter[data-onscreen] .flow-track {animation:trace-flow .55s}
+ html:not([data-motion=reduce]) .measure i {transition:width .32s}
+ html:not([data-motion=reduce]) .lab[data-wave=true] .command-figure svg path:not(:first-child){transform-box:fill-box;transform-origin:center;animation:wave-beat .72s infinite}
+ html:not([data-motion=reduce]) .showcase figure {transition:transform .24s}
+ html:not([data-motion=reduce]) .showcase:is(:focus-within,:hover) figure{transform:translateY(-3px)}
+ html:not([data-motion=reduce]) :is(body,.site-header,.network-panel,footer){transition:background-color .18s,color .18s}
+ @media(min-width:721px){
+ html:not([data-motion=reduce]) .network-panel[data-onscreen] .signal{animation:signal-travel 2s ease-in-out 2 forwards}
+ html:not([data-motion=reduce]) .network-panel[data-onscreen] .orbits{transform:translate(var(--dx,0),var(--dy,0));transition:transform .16s}
+ }
+}
+@media(max-width:720px){.palette-trigger kbd{display:none}.palette-trigger{padding:.5rem}}
+@media(max-width:720px){
+  .palette-trigger > span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  .palette-trigger {min-width:40px}
+}
+.service-map {display:block;width:100%;max-height:190px;margin:.7rem auto}
+.service-map path,.service-map rect {fill:none;stroke:var(--control)}
+.service-map rect {fill:var(--surface)}
+.service-map text {fill:var(--ink);font:12px var(--font-mono);text-anchor:middle}
+.service-map .selected-branch path,.service-map .selected-branch rect {stroke:var(--engineering);stroke-width:3}
+@keyframes flow-draw {from {stroke-dasharray:2 500}to{stroke-dasharray:500 0}}
+@media(min-width:721px) and (prefers-reduced-motion:no-preference){
+ html:not([data-motion=reduce]) .chapter[data-onscreen] .selected-branch path {animation:flow-draw .55s ease-out}
+}
+@media(max-width:720px){.service-map {display:none}}
+
+.showcase .achievement{max-width:32ch;margin-block:1rem}.showcase strong{font-family:var(--face-display)}.chapters a:focus-visible,.chapters a:hover{background:var(--network)}.capture dialog img{touch-action:pan-x pan-y pinch-zoom}.chapter-body h3{margin-top:1.4rem}
+@media(max-width:720px){
+ .header-inner{gap:8px;flex-wrap:wrap;padding-block:4px}
+ .wordmark{min-width:0;gap:5px}
+ .popover{width:min(12rem,calc(100vw - 60px));min-width:0}
+ .hero,.showcase,.about-grid,.chapter,.skill-grid{grid-template-columns:minmax(0,1fr)}
+ .chapter-body,.viewer-bar,.showcase,.hero,.study-end,.home-section{overflow-wrap:anywhere}
+ .viewer-bar,.study-end{flex-wrap:wrap}
+ .chapter table{table-layout:fixed}
+ .wrap{--gutter:min(1rem,16px)}
+}
+.footer-grid > div{min-width:0;max-width:100%}.email{overflow-wrap:anywhere}
