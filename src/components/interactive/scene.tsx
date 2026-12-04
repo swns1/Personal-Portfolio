@@ -12,7 +12,7 @@ export function SceneObserver(){
         if(entry.isIntersecting) el.setAttribute("data-revealed","");
       }
     });
-    document.querySelectorAll(".chapter,.showcase,.skill-grid article,.network-panel,.study-intro,.capture,.deck,.proof,.bio").forEach(el=>observer.observe(el));
+    document.querySelectorAll(".chapter,.showcase,.skill-grid article,.network-panel,.study-intro,.capture,.deck,.proof,.bio,.photograph,.practice,.ashheading,.slishead,.folio-about,footer").forEach(el=>observer.observe(el));
     return ()=>observer.disconnect();
   },[pathname]);
   return null;

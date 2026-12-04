@@ -83,6 +83,10 @@ export function HomeSections() {
       </section>
       <section className="practice" id="skills" tabIndex={-1}>
         <h2>Ways of working</h2>
+        <div className="technology-marquee" aria-hidden="true">
+          <div>{[0, 1].map(copy => <span key={copy}>{disciplines.map(field =>
+            <b key={field.id}>{field.skills.slice(0, 2).join(" / ")}</b>)}</span>)}</div>
+        </div>
         <div className="skill-grid">
           {disciplines.map((field) => (
             <article id={"skills-" + field.id} key={field.id} tabIndex={-1}>

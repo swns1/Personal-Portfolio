@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const configured = process.env.SITE_ORIGIN;
+import { configuredOrigin as configured } from "./site-origin";
 export const origin = configured ? new URL(configured).origin : undefined;
 if (configured && (configured.replace(/\/$/, "") !== origin || !origin?.startsWith("https://"))) {
   throw new Error("SITE_ORIGIN must be a bare HTTPS origin.");

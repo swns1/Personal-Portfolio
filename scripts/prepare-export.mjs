@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import path from "node:path";
-const origin = process.env.SITE_ORIGIN?.replace(/\/$/, "");
+import { configuredOrigin as origin } from "../src/content/site-origin.ts";
 if (process.env.VERCEL_ENV === "production" && !origin) {
   throw new Error("Set SITE_ORIGIN to the confirmed production HTTPS origin before deploying.");
 }

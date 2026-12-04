@@ -29,6 +29,9 @@ export function CommandSimulation(){
   return <section className="lab" ref={ref} aria-label="Simulated voice command" data-wave={playing && !reduce && mode!=="Typed"}>
     <div className="lab-label">Simulated command</div><CommandFigure/>
     <div className="switches">{(Object.keys(paths) as (keyof typeof paths)[]).map(key=><button key={key} aria-pressed={mode===key} onClick={()=>{setPlaying(false);setMode(key);setStep(0);}}>{key}</button>)}</div>
+    <div className="command-steps" aria-hidden="true">
+      {stages.map((label, index) => <i key={label} data-complete={index <= step} />)}
+    </div>
     <p className="readout" role="status">{step+1} / {stages.length} · {stages[step]}</p>
     <div className="switches"><button disabled={reduce} onClick={()=>{if(step===stages.length-1)setStep(0);setPlaying(!playing);}}>{playing?"Pause":"Play"}</button><button onClick={replay}>Replay</button><button disabled={step===stages.length-1} onClick={()=>{setPlaying(false);setStep(step+1);}}>Step</button></div>
     {reduce && <small>Reduced motion · use Step to advance.</small>}

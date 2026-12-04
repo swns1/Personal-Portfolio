@@ -31,7 +31,7 @@ export function Palette() {
   },[]);
   const results = entries.filter(e=>e.label.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(query.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")));
   return <><button className="palette-trigger" title="Search portfolio (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K" onClick={open}><Search size={17} aria-hidden/><span>Search<span className="sr-only"> portfolio</span></span></button>
-    <dialog className="palette" ref={modal} aria-label="Search portfolio" onClose={()=>opener.current?.focus()} onKeyDown={e=>{
+    <dialog className="palette" ref={modal} aria-label="Search portfolio" onClose={()=>opener.current?.focus({ preventScroll: true })} onKeyDown={e=>{
       if(e.key==="Escape"){e.preventDefault();modal.current?.close();return;}
       const links=Array.from(modal.current?.querySelectorAll("a") ?? []);
       if (!links.length) return;

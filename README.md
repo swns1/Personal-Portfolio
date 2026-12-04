@@ -37,3 +37,9 @@ The build produces out/. The Playwright suite starts its own static preview on p
 Use Vercel Hobby, repository root, framework preset Other, Node 24.x, npm ci, npm run build and output directory out. The static site uses directory indexes, a custom 404.html, local assets and Vercel CDN compression. The root vercel.json defines routing preferences, browser security headers and long-lived caching for fingerprinted assets. Ordinary files use the host's revalidation defaults.
 
 Set the Production build variable SITE_ORIGIN to the confirmed bare HTTPS portfolio origin before building. It drives canonical and social URLs, structured data and sitemap generation. Keep it unset for local development. The local preview uses gzip sidecars. The host build uses edge negotiation. Publication is owner-controlled.
+
+## Press Room Technology Edition
+
+The homepage and case studies share an editorial motion system. Native section scrolling, the simulated Ash pipeline, SLIS service selection and the skills marquee respect motion preferences. The circuit cover is a compressed derivative of original generated artwork. SLIS captures use demonstration records. Keep the local design prototypes outside the publication inventory.
+
+The established public address is https://personal-portfolio-two-sable-42.vercel.app. The build maps the original example origin to this address. An explicitly configured replacement HTTPS origin takes precedence.

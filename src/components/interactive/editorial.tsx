@@ -42,6 +42,10 @@ export function CoverArtwork() {
           alt="Studio illustration of etched glass, silver chips and a braided cable on a midnight-blue circuit board"
         />
       </picture>
+      <svg className="cover-traces" aria-hidden="true" viewBox="0 0 1000 240" preserveAspectRatio="none">
+        <path pathLength="100" d="M0 184 H226 L276 134 H390 L438 86 H700 L756 142 H1000" />
+        <path pathLength="100" d="M60 0 L161 101 H324 L411 188 H680 L730 138 H884 L986 240" />
+      </svg>
       <a className="pin audio" href="#ash">
         <b aria-hidden>↙</b> Ash / voice interface
       </a>
@@ -61,7 +65,7 @@ export function RecordPlayer() {
     return () => clearTimeout(timer);
   }, [stage, reduce]);
   return (
-    <div className={"deck " + (stage === "playing" ? "active" : "")}>
+    <div data-stage={stage} className={"deck " + (stage === "playing" ? "active" : "")}>
       <div className={"disc " + (stage === "playing" ? "playing" : "")}>
         <Image
           className="polar"
@@ -137,7 +141,7 @@ export function ProofSheet() {
         <span>School operations / Application proofs</span>
         <span>Demonstration data</span>
       </div>
-      <Capture image={slisMedia[key]} />
+      <Capture key={key} image={slisMedia[key]} />
       <div className="strip" aria-label="Application views">
         {shots.map(([id, label]) => (
           <button key={id} aria-pressed={key === id} onClick={() => setKey(id)}>

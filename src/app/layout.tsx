@@ -19,7 +19,7 @@ const motionInit = "try{document.documentElement.dataset.motion=localStorage.get
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${body.variable} ${display.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${body.variable} ${display.variable} ${mono.variable}`}>
       <head><noscript><style>{".palette-trigger,.lab .switches{display:none}"}</style></noscript><script dangerouslySetInnerHTML={{ __html: motionInit }} /></head>
       <body>
         <Providers>

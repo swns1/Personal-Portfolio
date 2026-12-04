@@ -19,7 +19,7 @@ export function ServiceExplorer(){
           <rect x="184" y={y-13} width="132" height="26" rx="5"/><text x="250" y={y+4}>{name}</text>
         </g>;
       })}<text x="34" y="84">React</text><text x="468" y="84">SQL</text>
-    </svg><div className="flow-track" key={service}><span>{service} records</span></div><strong>Shared PostgreSQL database</strong>
+    </svg><div className="flow-track" key={service}><i className="service-packet" aria-hidden="true" /><span>{service} records</span></div><strong>Shared PostgreSQL database</strong>
     <p role="status">{services[service]}</p><figcaption>Distributed monolith · four Django REST processes</figcaption></figure>;
 }
 const bands=["Lower","Middle","Upper"] as const;
@@ -28,7 +28,7 @@ export function CohortExample(){
   return <figure className="lab"><div className="lab-label">Synthetic learner clustering</div>
     <svg className="cohort-map" viewBox="0 0 340 150" role="img" aria-label="Illustrative groups occupy lower, middle and upper grade and attendance bands">
       <path d="M34 16v103h280" fill="none" stroke="currentColor"/><text x="4" y="14">Grade</text><text x="202" y="143">Attendance</text>
-      {bands.map((name,i)=><g key={name} opacity={band===null||i===band?1:.25} fill={["var(--analytics)","var(--ai)","var(--engineering)"][i]}>
+      {bands.map((name,i)=><g key={name} data-selected={band===i} opacity={band===null||i===band?1:.25} fill={["var(--analytics)","var(--ai)","var(--engineering)"][i]}>
         <text x={57+86*i} y={70-22*i}>{name}</text>
         {[[0,0],[12,6],[24,-3],[31,5]].map(([x,y])=><circle key={x} cx={62+86*i+x} cy={86-22*i+y} r="4"/>)}</g>)}
     </svg><div className="switches">{bands.map((name,i)=><button key={name} aria-pressed={band===i} onClick={()=>select(i===band?null:i)}>{name} band</button>)}</div>
