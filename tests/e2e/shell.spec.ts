@@ -114,7 +114,7 @@ test("core content and contact links survive a script-free visit", async ({ brow
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4173/");
     await expect(page.locator("main h1")).toContainText("Salapare");
-    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(9, 13, 22)");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 17, 32)");
     await expect(page.getByRole("link", { name: profile.email })).toHaveAttribute("href", "mailto:" + profile.email);
   } finally { await context.close(); }
 });

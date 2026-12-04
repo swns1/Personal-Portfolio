@@ -1,24 +1,140 @@
+﻿import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/content/projects";
 import { disciplines, supportingSkills } from "@/content/disciplines";
 import { profile } from "@/content/profile";
-import { CommandFigure, DashboardFigure } from "./figures";
+import { ProofSheet, RecordPlayer } from "@/components/interactive/editorial";
+import { ServiceExplorer } from "@/components/interactive/slis";
 
+const logos = { analytics: "python", ai: "scikitlearn", engineering: "react" };
 export function HomeSections() {
-  return <>
-    <section className="home-section" id="projects" tabIndex={-1}><h2>Selected projects.</h2>
-      {(["ash","slis"] as const).map(id => { const project = projects[id]; return <article className="showcase" key={id}>
-        {id === "ash" ? <CommandFigure /> : <DashboardFigure />}
-        <div><p className="eyebrow">{project.role}</p><h3>{project.name}</h3><strong>{id==="ash"?"A voice interface for Windows":"From intake to adviser review"}</strong>
-          <p>{id === "ash" ? "Voice and typed requests share one Windows command engine with local speech recognition." : "One school operations prototype connects admissions, academics and billing."}</p>
-          <p className="achievement">{project.achievement}</p><p>{project.scope}</p><p className="tech">{id === "ash" ? "Python · PySide6 · Whisper · Ollama" : "React · Django REST Framework · PostgreSQL"}</p>
-          <Link prefetch={false} className="study-action" href={`/projects/${id}/`}>Explore {project.name}</Link></div></article>; })}
-    </section>
-    <section id="skills" className="home-section" tabIndex={-1}><h2>Technical skills.</h2><div className="skill-grid">
-      {disciplines.map(field => <article tabIndex={-1} key={field.id} id={`skills-${field.id}`}><h3>{field.name}</h3><p>{field.skills.join(" · ")}</p>
-        <Link prefetch={false} href={`/projects/ash/#${field.id}`}>Ash · {field.ash}</Link><Link prefetch={false} href={`/projects/slis/#${field.id}`}>SLIS · {field.slis}</Link></article>)}
-      </div><div className="support"><h3>Supporting DevOps and Testing</h3><p>{supportingSkills.skills.join(" · ")}</p></div>
-    </section>
-    <section id="about" className="home-section" tabIndex={-1}><h2>About me.</h2><div className="about-grid"><div><p>I’m an IT student in Batangas with a Business Analytics focus. I enjoy tracing how a decision changes a system, from choosing a speech metric to checking a grade calculation.</p></div><div><h3>Education</h3><p>{profile.degree}<br/>{profile.university} · 2023–present</p><h3>Leadership and activities</h3><p>Visual Media Officer, Tech Innovators Society · AY 2025–26</p><p>Conference volunteer for BITCON, DATABIZ, BITS and ConvergeIT · 2025–26</p></div></div></section>
-  </>;
+  return (
+    <>
+      <section id="projects" aria-label="Selected projects" tabIndex={-1}>
+        <article id="ash">
+          <div className="ashheading">
+            <h2>Ash</h2>
+            <span>
+              Individual Windows project
+              <br />
+              AI-assisted development
+            </span>
+            <Link prefetch={false} href="/projects/ash/">
+              Ash case study ↗
+            </Link>
+          </div>
+          <RecordPlayer />
+          <div className="liner">
+            <div>
+              <span>Parsed agreement</span>
+              <strong>86 → 94%</strong>
+              <meter
+                aria-label="Agreement with hints"
+                min="0"
+                max="100"
+                value="94"
+              />
+            </div>
+            <div>
+              <span>Word error rate</span>
+              <strong>12.6 → 5.7%</strong>
+              <meter
+                aria-label="Word error rate with hints"
+                min="0"
+                max="100"
+                value="5.7"
+              />
+            </div>
+            <p>
+              Vocabulary hints, measured on 50 commands from one speaker.
+              Agreement counts parsed intent and target. Successful execution
+              was outside the study.
+            </p>
+          </div>
+        </article>
+        <article id="slis">
+          <div className="slishead">
+            <h2>SLIS</h2>
+            <div>
+              <p>From application to adviser review.</p>
+              <small>{projects.slis.role}</small>
+            </div>
+          </div>
+          <ProofSheet />
+          <div className="notes">
+            <details>
+              <summary>Service architecture</summary>
+              <ServiceExplorer />
+            </details>
+            <details>
+              <summary>Analytics &amp; attribution</summary>
+              <p>
+                {projects.slis.achievement} {projects.slis.scope}
+              </p>
+              <Link prefetch={false} href="/projects/slis/#contributions">
+                Personal contributions ↗
+              </Link>
+            </details>
+            <Link prefetch={false} href="/projects/slis/">
+              SLIS case study ↗
+            </Link>
+          </div>
+        </article>
+      </section>
+      <section className="practice" id="skills" tabIndex={-1}>
+        <h2>Ways of working</h2>
+        <div className="skill-grid">
+          {disciplines.map((field) => (
+            <article id={"skills-" + field.id} key={field.id} tabIndex={-1}>
+              <details>
+                <summary>
+                  <Image
+                    alt=""
+                    width={36}
+                    height={36}
+                    src={"/images/editorial/logos/" + logos[field.id] + ".svg"}
+                  />
+                  <span>
+                    {field.name}
+                    <small>{field.skills.slice(0, 3).join(" · ")}</small>
+                  </span>
+                </summary>
+                <div>
+                  <p>{field.skills.join(" · ")}</p>
+                  <Link prefetch={false} href={"/projects/ash/#" + field.id}>
+                    Ash / {field.ash} ↗
+                  </Link>
+                  <Link prefetch={false} href={"/projects/slis/#" + field.id}>
+                    SLIS / {field.slis} ↗
+                  </Link>
+                </div>
+              </details>
+            </article>
+          ))}
+        </div>
+        <p className="support">
+          Supporting DevOps and testing · {supportingSkills.skills.join(" · ")}
+        </p>
+      </section>
+      <section id="about" className="folio-about" tabIndex={-1}>
+        <div
+          className="board-print"
+          role="img"
+          aria-label="Detail of the blue circuit study from the portfolio cover"
+        />
+        <div className="bio">
+          <h2>Based in Batangas.</h2>
+          <p>
+            {profile.degree}
+            <br />
+            {profile.university} · 2023–present
+          </p>
+          <p>
+            Visual Media Officer, Tech Innovators Society · AY 2025–26.
+            Conference volunteer for BITCON, DATABIZ, BITS and ConvergeIT.
+          </p>
+        </div>
+      </section>
+    </>
+  );
 }

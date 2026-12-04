@@ -12,9 +12,9 @@ test("release routes, reflow and accessibility tree", async ({page}) => {
     await expect(page.locator("h1")).toHaveCount(1);
     for(const colorScheme of ["dark","light"] as const){
       await page.emulateMedia({colorScheme,reducedMotion:"reduce"});
-      for(const width of [320,360,390,768,1024,1440,1920]){
+      for(const width of [320,360,390,768,1024,1440,1920,2560]){
         await page.setViewportSize({width,height:900});
-        expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+        await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
       }
       expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
     }

@@ -15,7 +15,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <Link className="wordmark" href="/"><span className="initials" aria-hidden>SWS</span>{profile.shortName}</Link>
+        <Link className="wordmark" href="/"><span className="initials" aria-hidden>sw/s</span>{profile.shortName}</Link>
         <div className="desktop-nav"><Navigation label="Primary" /></div>
         <div className="tools">
           <Palette /><Settings />

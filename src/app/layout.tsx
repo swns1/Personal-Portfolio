@@ -7,8 +7,10 @@ import { profile } from "@/content/profile";
 import { SceneObserver } from "@/components/interactive/scene";
 import "./globals.css";
 import "./motion.css";
+import "./editorial.css";
 
 export const metadata: Metadata = {
+  ...(process.env.VERCEL_ENV === "preview" && { robots: { index: false, follow: false } }),
   title: { default: profile.name + " · OJT portfolio", template: "%s · " + profile.name },
   description: "IT student in Batangas seeking a 500-hour OJT across data analytics, AI/ML and software engineering from January 2027.",
 };

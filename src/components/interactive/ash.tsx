@@ -1,6 +1,5 @@
 "use client";
 import { useEffect,useRef,useState } from "react";
-import { useInView } from "motion/react";
 import { useReduceEffects } from "@/components/preferences/providers";
 import { CommandFigure } from "@/components/projects/figures";
 
@@ -12,18 +11,22 @@ const paths={Voice:voice,Typed:typed,Confirmation:confirm};
 export function CommandSimulation(){
   const [mode,setMode]=useState<keyof typeof paths>("Voice");
   const [step,setStep]=useState(0),[playing,setPlaying]=useState(false);
-  const ref=useRef<HTMLElement>(null),visible=useInView(ref),reduce=useReduceEffects();
+  const ref=useRef<HTMLElement>(null),reduce=useReduceEffects();
   const stages=paths[mode];
   useEffect(()=>{
     if(!playing)return;
-    if(reduce || !visible || step===stages.length-1){const id=requestAnimationFrame(()=>setPlaying(false));return ()=>cancelAnimationFrame(id);}
+    if(reduce || step===stages.length-1){const id=requestAnimationFrame(()=>setPlaying(false));return ()=>cancelAnimationFrame(id);}
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) setPlaying(false);
+    });
+    if (ref.current) observer.observe(ref.current);
     const id=window.setTimeout(()=>setStep(i=>Math.min(i+1,stages.length-1)),1200);
     const hide=()=>{if(document.hidden){clearTimeout(id);setPlaying(false);}};
     document.addEventListener("visibilitychange",hide);
-    return ()=>{clearTimeout(id);document.removeEventListener("visibilitychange",hide);};
-  },[playing,reduce,visible,step,stages]);
+    return ()=>{observer.disconnect();clearTimeout(id);document.removeEventListener("visibilitychange",hide);};
+  },[playing,reduce,step,stages]);
   function replay(){setStep(0);setPlaying(!reduce);}
-  return <section className="lab" ref={ref} aria-label="Simulated voice command" data-wave={playing && visible && !reduce && mode!=="Typed"}>
+  return <section className="lab" ref={ref} aria-label="Simulated voice command" data-wave={playing && !reduce && mode!=="Typed"}>
     <div className="lab-label">Simulated command</div><CommandFigure/>
     <div className="switches">{(Object.keys(paths) as (keyof typeof paths)[]).map(key=><button key={key} aria-pressed={mode===key} onClick={()=>{setPlaying(false);setMode(key);setStep(0);}}>{key}</button>)}</div>
     <p className="readout" role="status">{step+1} / {stages.length} · {stages[step]}</p>
